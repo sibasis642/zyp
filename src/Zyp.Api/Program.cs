@@ -41,8 +41,9 @@ public partial class Program
         }
 
         var app = builder.Build();
+        var shouldEnableSwagger = app.Environment.IsDevelopment();
 
-        if (app.Environment.IsDevelopment())
+        if (shouldEnableSwagger)
         {
             app.UseSwagger();
             app.UseSwaggerUI();
