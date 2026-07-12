@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build: zyp.api",
+      "type": "shell",
+      "command": "dotnet",
+      "args": ["build", "src/Zyp.Api/Zyp.Api.csproj"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build: zyp.functions",
+      "type": "shell",
+      "command": "dotnet",
+      "args": ["build", "src/Zyp.Functions/Zyp.Functions.csproj"],
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "start: zyp.functions",
+      "type": "shell",
+      "command": "/opt/homebrew/Cellar/azure-functions-core-tools@4/4.12.1/bin/func",
+      "args": ["start", "--dotnet-isolated"],
+      "options": {
+        "cwd": "${workspaceFolder}/src/Zyp.Functions",
+        "env": {
+          "AzureWebJobsStorage": "${env:AzureWebJobsStorage}",
+          "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated"
+        }
+      },
+      "dependsOn": ["build: zyp.functions"],
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

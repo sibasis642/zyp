@@ -1,0 +1,21 @@
+## Build artifacts
+**/bin/
+**/obj/
+**/.vs/
+**/TestResults/
+**/packages/
+
+## Local settings and secrets
+**/local.settings.json
+**/appsettings.Development.json
+**/*.user
+**/*.suo
+**/*.cache
+**/*.log
+
+## OS/editor files
+.DS_Store
+Thumbs.db
+
+## Azure Functions local output
+**/bin/output/
