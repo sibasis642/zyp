@@ -1,4 +1,3 @@
-using Azure.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -19,8 +18,9 @@ public static class SecretDependencyInjection
                 configuration[SecretConfigurationExtensions.KeyVaultUriSetting]))
         {
             var keyVaultUri = new Uri(configuration[SecretConfigurationExtensions.KeyVaultUriSetting]!);
+            var credential = AzureKeyVaultCredentials.Create(environment, configuration);
             services.AddSingleton<ISecretManager>(_ =>
-                new AzureKeyVaultSecretManager(keyVaultUri, new DefaultAzureCredential()));
+                new AzureKeyVaultSecretManager(keyVaultUri, credential));
         }
         else
         {

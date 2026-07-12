@@ -1,4 +1,3 @@
-using Azure.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 
@@ -16,9 +15,10 @@ public static class SecretConfigurationExtensions
         var keyVaultUri = bootstrapConfiguration[KeyVaultUriSetting];
         if (ShouldUseKeyVault(environment, keyVaultUri))
         {
+            var credential = AzureKeyVaultCredentials.Create(environment, bootstrapConfiguration);
             configurationBuilder.AddAzureKeyVault(
                 new Uri(keyVaultUri!),
-                new DefaultAzureCredential());
+                credential);
         }
 
         return configurationBuilder;
