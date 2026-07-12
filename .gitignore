@@ -16,6 +16,7 @@
 ## OS/editor files
 .DS_Store
 Thumbs.db
+.vscode/
 
 ## Azure Functions local output
 **/bin/output/
